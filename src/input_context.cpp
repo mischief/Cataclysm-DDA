@@ -966,7 +966,9 @@ bool input_context::action_add( const std::string &name, const std::string &acti
         return false;
     }
 
-    if( !resolve_conflicts( { new_event }, action_id ) ) {
+    std::vector v { new_event };
+
+    if( !resolve_conflicts( v, action_id ) ) {
         return false;
     }
 
